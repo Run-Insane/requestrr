@@ -12,6 +12,7 @@
       "TvShowRoles": [],
       "MovieRoles": [],
       "MusicRoles": [],
+      "BookRoles": [],
       "MonitoredChannels": [],
       "RequestApprovalAdminRoleIds": [],
       "RequestApprovalAdminChannelIds": [],
@@ -28,6 +29,16 @@
     "Language": "english"
   },
   "DownloadClients": {
+    "Chaptarr": {
+      "Hostname": "",
+      "Port": 8789,
+      "ApiKey": "",
+      "BaseUrl": "",
+      "RootFolder": "",
+      "SearchNewRequests": true,
+      "SearchProvider": "goodreads",
+      "UseSSL": false
+    },
     "Lidarr": {
       "Hostname": "",
       "Port": 8686,
@@ -128,6 +139,9 @@
   "Music": {
     "Client": "Disabled"
   },
+  "Books": {
+    "Client": "Disabled"
+  },
   "TvShows": {
     "Client": "Disabled",
     "Restrictions": "None"
@@ -135,5 +149,5 @@
   "Port": 4545,
   "BaseUrl": "",
   "DisableAuthentication": false,
-  "Version": "2.1.4"
+  "Version": "2.1.5"
 }

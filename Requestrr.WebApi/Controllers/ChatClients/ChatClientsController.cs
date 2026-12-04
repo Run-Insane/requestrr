@@ -45,6 +45,7 @@ namespace Requestrr.WebApi.Controllers.ChatClients
                 RequestApprovalEmojiApprove = _chatClientsSettings.Discord.RequestApprovalEmojiApprove,
                 RequestApprovalEmojiDeny = _chatClientsSettings.Discord.RequestApprovalEmojiDeny,
                 RequestApprovalEnabled = _chatClientsSettings.Discord.RequestApprovalEnabled,
+                BookRoles = _chatClientsSettings.Discord.BookRoles ?? Array.Empty<string>(),
                 MonitoredChannels = _chatClientsSettings.Discord.MonitoredChannels ?? Array.Empty<string>(),
                 AutomaticallyNotifyRequesters = _chatClientsSettings.Discord.AutomaticallyNotifyRequesters,
                 NotificationMode = _chatClientsSettings.Discord.NotificationMode,
@@ -145,6 +146,11 @@ namespace Requestrr.WebApi.Controllers.ChatClients
                 return BadRequest("Invalid music roles, please make sure to enter the discord role ids.");
             }
 
+            if (model.BookRoles.Any(x => !ulong.TryParse(x, System.Globalization.NumberStyles.Integer, null, out _)))
+            {
+                return BadRequest("Invalid book roles, please make sure to enter the discord role ids.");
+            }
+
             if (model.NotificationChannels.Any(x => !ulong.TryParse(x, System.Globalization.NumberStyles.Integer, null, out _)))
             {
                 return BadRequest("Invalid notification channels, please make sure to enter the discord channel ids.");
@@ -177,6 +183,7 @@ namespace Requestrr.WebApi.Controllers.ChatClients
             _chatClientsSettings.Discord.RequestApprovalEmojiApprove = model.RequestApprovalEmojiApprove?.Trim();
             _chatClientsSettings.Discord.RequestApprovalEmojiDeny = model.RequestApprovalEmojiDeny?.Trim();
             _chatClientsSettings.Discord.RequestApprovalEnabled = model.RequestApprovalEnabled;
+            _chatClientsSettings.Discord.BookRoles = (model.BookRoles ?? Array.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.Trim()).ToArray();
             _chatClientsSettings.Discord.EnableRequestsThroughDirectMessages = model.EnableRequestsThroughDirectMessages;
             _chatClientsSettings.Discord.MonitoredChannels = (model.MonitoredChannels ?? Array.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.Trim()).ToArray();
 
