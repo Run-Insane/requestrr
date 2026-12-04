@@ -5,6 +5,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Requestrr.WebApi.RequestrrBot.DownloadClients.Lidarr;
+using Requestrr.WebApi.RequestrrBot.DownloadClients.Chaptarr;
 using Requestrr.WebApi.RequestrrBot.DownloadClients.Overseerr;
 using Requestrr.WebApi.RequestrrBot.DownloadClients.Radarr;
 using Requestrr.WebApi.RequestrrBot.DownloadClients.Sonarr;
@@ -348,6 +349,53 @@ namespace Requestrr.WebApi
                 discordSettings.Add("RequestApprovalEmojiApprove", "✅");
                 discordSettings.Add("RequestApprovalEmojiDeny", "❌");
                 discordSettings.Add("RequestApprovalEnabled", false);
+
+                File.WriteAllText(settingsFilePath, JsonConvert.SerializeObject(settingsJson));
+            }
+
+            // Books/Chaptarr. Configs saved by the earlier books build are already at 2.1.4 but without the
+            // request approval settings above, so every key is only added when missing.
+            if (settingsJson.Version.ToString().Equals("2.1.4", StringComparison.InvariantCultureIgnoreCase))
+            {
+                settingsJson.Version = "2.1.5";
+
+                var discordSettings = (JObject)settingsJson.ChatClients.Discord;
+                if (discordSettings["RequestApprovalAdminRoleIds"] == null)
+                    discordSettings.Add("RequestApprovalAdminRoleIds", JToken.FromObject(new List<string>()));
+                if (discordSettings["RequestApprovalAdminChannelIds"] == null)
+                    discordSettings.Add("RequestApprovalAdminChannelIds", JToken.FromObject(new List<string>()));
+                if (discordSettings["RequestApprovalAdminChannelAllRequests"] == null)
+                    discordSettings.Add("RequestApprovalAdminChannelAllRequests", false);
+                if (discordSettings["RequestApprovalEmojiApprove"] == null)
+                    discordSettings.Add("RequestApprovalEmojiApprove", "✅");
+                if (discordSettings["RequestApprovalEmojiDeny"] == null)
+                    discordSettings.Add("RequestApprovalEmojiDeny", "❌");
+                if (discordSettings["RequestApprovalEnabled"] == null)
+                    discordSettings.Add("RequestApprovalEnabled", false);
+
+                ChaptarrSettings chaptarrBlankSettings = new ChaptarrSettings
+                {
+                    Hostname = string.Empty,
+                    Port = 8789,
+                    ApiKey = string.Empty,
+                    BaseUrl = string.Empty,
+                    RootFolder = string.Empty,
+                    SearchNewRequests = true,
+                    SearchProvider = ChaptarrSearchProviders.Goodreads,
+                    UseSSL = false
+                };
+
+                var booksClient = new
+                {
+                    Client = "Disabled"
+                };
+
+                if (settingsJson["DownloadClients"]["Chaptarr"] == null)
+                    ((JObject)settingsJson["DownloadClients"]).Add("Chaptarr", JToken.FromObject(chaptarrBlankSettings));
+                if (settingsJson["Books"] == null)
+                    ((JObject)settingsJson).Add("Books", JToken.FromObject(booksClient));
+                if (discordSettings["BookRoles"] == null)
+                    discordSettings.Add("BookRoles", JToken.FromObject(new List<string>()));
 
                 File.WriteAllText(settingsFilePath, JsonConvert.SerializeObject(settingsJson));
             }

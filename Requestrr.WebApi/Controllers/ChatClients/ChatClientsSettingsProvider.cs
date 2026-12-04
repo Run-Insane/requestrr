@@ -26,6 +26,7 @@ namespace Requestrr.WebApi.Controllers.ChatClients
                 RequestApprovalEmojiApprove = (string)settings.ChatClients.Discord.RequestApprovalEmojiApprove,
                 RequestApprovalEmojiDeny = (string)settings.ChatClients.Discord.RequestApprovalEmojiDeny,
                 RequestApprovalEnabled = (bool)settings.ChatClients.Discord.RequestApprovalEnabled,
+                BookRoles = settings.ChatClients.Discord.BookRoles.ToObject<string[]>(),
                 EnableRequestsThroughDirectMessages = (bool)settings.ChatClients.Discord.EnableRequestsThroughDirectMessages,
                 AutomaticallyNotifyRequesters = (bool)settings.ChatClients.Discord.AutomaticallyNotifyRequesters,
                 NotificationMode = (string)settings.ChatClients.Discord.NotificationMode,
