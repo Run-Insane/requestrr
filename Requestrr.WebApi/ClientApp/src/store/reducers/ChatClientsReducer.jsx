@@ -16,6 +16,7 @@ export default function ChatClientsReducer(state = {}, action) {
       adminChannelAllRequests: action.payload.adminChannelAllRequests,
       approvalEmojiApprove: action.payload.approvalEmojiApprove,
       approvalEmojiDeny: action.payload.approvalEmojiDeny,
+      bookRoles: action.payload.bookRoles,
       enableRequestsThroughDirectMessages: action.payload.enableRequestsThroughDirectMessages,
       automaticallyNotifyRequesters: action.payload.automaticallyNotifyRequesters,
       notificationMode: action.payload.notificationMode,

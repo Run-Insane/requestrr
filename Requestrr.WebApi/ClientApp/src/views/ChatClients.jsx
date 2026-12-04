@@ -76,6 +76,7 @@ function ChatClients(props) {
   const [requestApprovalEmojiApprove, setRequestApprovalEmojiApprove] = useState("✅");
   const [requestApprovalEmojiDeny, setRequestApprovalEmojiDeny] = useState("❌");
 
+  const [bookRoles, setBookRoles] = useState([]);
   const [automaticallyNotifyRequesters, setAutomaticallyNotifyRequesters] = useState(true);
   const [notificationMode, setNotificationMode] = useState("PrivateMessages");
   const [notificationChannels, setNotificationChannels] = useState([]);
@@ -105,6 +106,7 @@ function ChatClients(props) {
         setRequestApprovalAdminChannelAllRequests(data.payload.requestApprovalAdminChannelAllRequests || false);
         setRequestApprovalEmojiApprove(data.payload.requestApprovalEmojiApprove || "✅");
         setRequestApprovalEmojiDeny(data.payload.requestApprovalEmojiDeny || "❌");
+        setBookRoles(data.payload.bookRoles);
         setAutomaticallyNotifyRequesters(data.payload.automaticallyNotifyRequesters);
         setNotificationMode(data.payload.notificationMode);
         setNotificationChannels(data.payload.notificationChannels);
@@ -208,6 +210,7 @@ function ChatClients(props) {
           requestApprovalAdminChannelAllRequests: requestApprovalAdminChannelAllRequests,
           requestApprovalEmojiApprove: requestApprovalEmojiApprove,
           requestApprovalEmojiDeny: requestApprovalEmojiDeny,
+          bookRoles: bookRoles,
           enableRequestsThroughDirectMessages: enableRequestsThroughDirectMessages,
           automaticallyNotifyRequesters: automaticallyNotifyRequesters,
           notificationMode: notificationMode,
@@ -470,6 +473,23 @@ function ChatClients(props) {
                               return {name: x, id: x}
                             })}
                             onChange={newMusicRoles => setMusicRoles(newMusicRoles.filter(x => /\S/.test(x.id)).map(x => x.id.trim()))}/>
+                        </FormGroup>
+                      </Col>
+                    </Row>
+                    <Row>
+                      <Col lg="6">
+                        <FormGroup>
+                          <MultiDropdown
+                            name="Roles allowed to request books"
+                            create={true}
+                            searchable={true}
+                            placeholder="Enter role ids here. Leave blank for all roles."
+                            labelField="name"
+                            valueField="id"
+                            dropdownHandle={false}
+                            selectedItems={bookRoles.map(x => { return { name: x, id: x } })}
+                            items={bookRoles.map(x => { return { name: x, id: x } })}
+                            onChange={newBookRoles => setBookRoles(newBookRoles.filter(x => /\S/.test(x.id)).map(x => x.id.trim()))} />
                         </FormGroup>
                       </Col>
                     </Row>
